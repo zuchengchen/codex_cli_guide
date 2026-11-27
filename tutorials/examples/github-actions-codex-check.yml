@@ -1,20 +1,50 @@
-name: codex-check
+name: 审查待办清单练习
 
 on:
-  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   codex-review:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
 
-      - name: Install Codex CLI
-        run: npm i -g @openai/codex
-
-      - name: Run Codex Exec
-        env:
-          CODEX_API_KEY: ${{ secrets.CODEX_API_KEY }}
+      - name: 核对练习修复提交并运行测试
+        shell: bash
         run: |
-          codex exec --json -o codex-summary.txt \
-            "Review the diff against the base branch and summarize risks"
+          git rev-parse --verify HEAD^
+          git diff --check HEAD^ HEAD -- todo.py test_todo.py
+          for file in todo.py test_todo.py; do
+            changed=$(git diff --name-only HEAD^ HEAD -- "$file")
+            test "$changed" = "$file"
+          done
+          PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v \
+            test_todo.TodoTests.test_add_task \
+            test_todo.TodoTests.test_reject_blank_title
+
+      - name: 用 Codex 审查练习差异
+        uses: openai/codex-action@v1
+        with:
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          codex-version: '0.172.0'
+          safety-strategy: drop-sudo
+          permission-profile: ':read-only'
+          output-file: ${{ runner.temp }}/codex-todo-review.md
+          prompt: >-
+            用 git diff HEAD^ HEAD -- todo.py test_todo.py 查看练习差异。
+            检查空白标题是否先被拒绝，正常标题是否仍会入列，测试是否覆盖这两条行为。
+            有问题时列出文件、行号和原因。
+
+      - name: 保存审查摘要
+        shell: bash
+        env:
+          REVIEW_FILE: ${{ runner.temp }}/codex-todo-review.md
+        run: |
+          test -s "$REVIEW_FILE"
+          cat "$REVIEW_FILE" >> "$GITHUB_STEP_SUMMARY"
