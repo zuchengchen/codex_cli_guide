@@ -1,62 +1,68 @@
 \documentclass[UTF8,a4paper,12pt]{ctexart}
 
 \usepackage[a4paper,margin=2.2cm]{geometry}
-\usepackage{array}
 \usepackage{booktabs}
 \usepackage{enumitem}
+\usepackage{etoolbox}
 \usepackage{fancyhdr}
-\usepackage{hyperref}
 \usepackage{listings}
+\usepackage{needspace}
 \usepackage[table]{xcolor}
 \usepackage{tabularx}
 \usepackage{tikz}
 \usepackage[most]{tcolorbox}
 \usepackage{titlesec}
-\usepackage{longtable}
-\usepackage{multicol}
-\usepackage{etoolbox}
-\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
-
-\hypersetup{
-  colorlinks=true,
-  linkcolor=Summary,
-  urlcolor=blue!60!black
-}
+\usepackage{hyperref}
 
 \definecolor{Accent}{HTML}{2F5D50}
 \definecolor{AccentLight}{HTML}{E7F1EE}
-\definecolor{Warn}{HTML}{A74B32}
-\definecolor{WarnLight}{HTML}{FCEEE9}
 \definecolor{Summary}{HTML}{385B8A}
 \definecolor{SummaryLight}{HTML}{EAF0F8}
 \definecolor{CodeBg}{HTML}{F5F7F8}
 \definecolor{GrayLine}{HTML}{D7DDDF}
 \definecolor{CoverSand}{HTML}{F4E8D8}
 
+\hypersetup{
+  colorlinks=true,
+  linkcolor=Summary,
+  urlcolor=blue!60!black,
+  pdftitle={Codex CLI 使用教程},
+  pdfsubject={Codex CLI 0.172.0},
+  bookmarksdepth=2
+}
+
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{Codex CLI 使用教程}
 \fancyfoot[C]{\thepage}
-\setlength{\headheight}{15pt}
+\setlength{\headheight}{16pt}
 
-\titleformat{\section}[display]
-  {\Huge\bfseries\color{Accent}}
-  {\color{Summary}\rule{\textwidth}{1.2pt}\\[-0.25em]\Large\thesection}
-  {0.35em}
-  {\filright}
-\titlespacing*{\section}{0pt}{0pt}{1.1em}
-\titleformat{\subsection}{\large\bfseries\color{Accent}}{\thesubsection}{0.6em}{}
-\setlist[itemize]{leftmargin=1.8em}
-\setlist[enumerate]{leftmargin=1.8em}
-\setlength{\parindent}{2em}
-\setlength{\parskip}{0.35em}
+\titleformat{\section}
+  {\LARGE\bfseries\color{Accent}}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.75em}
+\titleformat{\subsection}
+  {\large\bfseries\color{Accent}}{\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{1em}{0.45em}
+\pretocmd{\section}{\Needspace{10\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{5\baselineskip}}{}{}
+
+\setlist[itemize]{leftmargin=1.8em,itemsep=0.35em}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\renewcommand{\arraystretch}{1.25}
+\raggedbottom
+\setcounter{tocdepth}{1}
 
 \lstdefinestyle{cli}{
   backgroundcolor=\color{CodeBg},
   basicstyle=\ttfamily\small,
   frame=single,
   rulecolor=\color{GrayLine},
+  xleftmargin=4pt,
+  xrightmargin=4pt,
   columns=fullflexible,
+  keepspaces=true,
   breaklines=true,
   breakautoindent=false,
   breakindent=0pt,
@@ -65,37 +71,18 @@
 
 \lstdefinestyle{prompt}{
   style=cli,
-  linewidth=0.9\linewidth,
-  xleftmargin=0.05\linewidth
+  backgroundcolor=\color{AccentLight}
 }
 
 \BeforeBeginEnvironment{lstlisting}{\par\noindent\begin{minipage}{\linewidth}}
 \AfterEndEnvironment{lstlisting}{\end{minipage}\par}
 
-\newtcolorbox{learnbox}{
+\newtcolorbox{promptbox}{
   colback=AccentLight,
   colframe=Accent,
   boxrule=0.7pt,
   arc=2mm,
-  title=这一节学完你能做什么,
-  fonttitle=\bfseries
-}
-
-\newtcolorbox{tipbox}{
-  colback=SummaryLight,
-  colframe=Summary,
-  boxrule=0.7pt,
-  arc=2mm,
-  title=提示,
-  fonttitle=\bfseries
-}
-
-\newtcolorbox{warnbox}{
-  colback=WarnLight,
-  colframe=Warn,
-  boxrule=0.7pt,
-  arc=2mm,
-  title=注意,
+  title=在 Codex 里发送,
   fonttitle=\bfseries
 }
 
@@ -104,313 +91,295 @@
   colframe=Accent,
   boxrule=0.7pt,
   arc=2mm,
-  title=小结,
+  title=检查完成情况,
   fonttitle=\bfseries
 }
-
-\newtcolorbox{advancedbox}{
-  colback=white,
-  colframe=black!45,
-  boxrule=0.6pt,
-  arc=2mm,
-  title=进阶阅读,
-  fonttitle=\bfseries
-}
-
-\newtcolorbox{versionbox}{
-  colback=white,
-  colframe=Summary,
-  boxrule=0.7pt,
-  arc=2mm,
-  title=版本提示,
-  fonttitle=\bfseries
-}
-
-\raggedbottom
-\setcounter{tocdepth}{1}
-\hypersetup{pdftitle={Codex CLI 使用教程}, pdfsubject={Codex CLI 0.172.0}, bookmarksdepth=2}
 
 \begin{document}
 
 \begin{titlepage}
+\pagenumbering{roman}
 \thispagestyle{empty}
 \begin{tikzpicture}[remember picture,overlay]
   \fill[Accent!10] ([xshift=-1.8cm,yshift=1.5cm]current page.north east) circle (4.3cm);
   \fill[Summary!12] ([xshift=1.0cm,yshift=-0.8cm]current page.north west) circle (2.6cm);
   \fill[CoverSand] ([xshift=-1.5cm,yshift=-1.2cm]current page.south east) circle (3.8cm);
   \fill[Accent] ([xshift=2.2cm,yshift=-2.1cm]current page.north west) rectangle ++(5.6cm,-0.24cm);
-  \fill[Summary] ([xshift=-7.2cm,yshift=-2.55cm]current page.north east) rectangle ++(3.4cm,-0.18cm);
 \end{tikzpicture}
 
-\vspace*{2.6cm}
+\vspace*{1.8cm}
+{\Huge\bfseries\color{Accent}Codex CLI 使用教程}\par\medskip
+{\Large 从第一次打开终端，到自己检查修改}\par\bigskip
 
-{\Large\bfseries\color{Accent}OpenAI Codex}\\[0.6em]
-{\zihao{0}\bfseries Codex CLI 使用教程}\\[0.8em]
-{\Large\color{black!72}从第一次上手，到把验证接入自动化}\\[1.2em]
+\begin{tcolorbox}[colback=white,colframe=Accent,boxrule=0.8pt,arc=2mm]
+第一次用终端，从第 1 节开始。前 3 节带你装好 Codex、问一句话，再打开它创建的文件。
 
-\begin{tcolorbox}[
-  enhanced,
-  colback=white,
-  colframe=Accent,
-  boxrule=1pt,
-  arc=3mm,
-  left=8mm,
-  right=8mm,
-  top=7mm,
-  bottom=7mm
-]
-\large
-用一个待办清单练习走完真实流程。先装好工具，用只读会话读代码，再补失败测试、改实现、复核差异，最后把检查接入脚本和持续集成。
+想学怎么改代码，可以接着做待办清单练习。需要找回对话、保存项目规则或自动运行检查时，按目录选读后面的章节。
 \end{tcolorbox}
 
-\vspace{0.8cm}
-
-\noindent\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
-\tcbox[colback=AccentLight,colframe=Accent,arc=2mm,boxrule=0.8pt,left=2mm,right=2mm,top=1mm,bottom=1mm]{\textbf{适合读者}} &
-\tcbox[colback=SummaryLight,colframe=Summary,arc=2mm,boxrule=0.8pt,left=2mm,right=2mm,top=1mm,bottom=1mm]{\textbf{阅读重点}} &
-\tcbox[colback=WarnLight,colframe=Warn,arc=2mm,boxrule=0.8pt,left=2mm,right=2mm,top=1mm,bottom=1mm]{\textbf{交付目标}} \\
-会一点命令行，第一次系统使用 Codex CLI 的读者。 &
-提示词、权限、Git 审查和 CI（持续集成）。 &
-用两条可复现的测试和一份 Git 差异交付小改动。 \\
-\end{tabularx}
-
+\begingroup
+\setlength{\parskip}{0pt}
+\tableofcontents
+\endgroup
 \vfill
 
-\begin{tcolorbox}[
-  colback=CodeBg,
-  colframe=GrayLine,
-  boxrule=0.6pt,
-  arc=2mm,
-  left=6mm,
-  right=6mm,
-  top=4mm,
-  bottom=4mm
-]
-\small
-\textbf{核对版本}\quad Codex CLI 0.172.0 稳定版，2026 年 11 月 27 日核对。
-\href{https://github.com/openai/codex/releases/tag/rust-v0.172.0}{官方发布记录}。
-\href{https://github.com/zuchengchen/codex_cli_guide}{课程仓库}另附讲义和练习文件。
-\end{tcolorbox}
+核对版本为 Codex CLI 0.172.0 稳定版，核对日期为 2026 年 11 月 27 日。
+\href{https://github.com/openai/codex/releases/tag/rust-v0.172.0}{官方发布记录}
+
+\href{https://github.com/zuchengchen/codex_cli_guide}{课程仓库}另附讲义、练习文件和自动检查示例。
 \end{titlepage}
+\pagenumbering{arabic}
 
-\tableofcontents
-\clearpage
-
-\section{安装、登录与确认工作目录}
+\section{安装并登录}
 \label{sec:tutorial-setup}
 
-\begin{learnbox}
-装好 Codex CLI，确认安装版本、登录方式和它会在哪个目录工作。
-\end{learnbox}
+Codex CLI 是在终端里用的助手。你可以像聊天一样告诉它要做什么。它能看文件，也能按权限创建或修改文件。下面用一个空文件夹来试。
 
-Codex CLI 是终端里的编程助手。你描述目标，Codex 可以打开项目文件，提出修改，在允许的范围内编辑文件和执行命令。读者负责给清楚的范围和验证条件，并核对最后的差异。
+\subsection{找到终端}
 
-\begin{center}
-\begin{tikzpicture}[
-  course step/.style={draw=Accent, rounded corners=2pt, fill=AccentLight, align=center,
-    text width=2.8cm, minimum height=1.1cm, font=\small},
-  flow/.style={-{Latex[length=2mm]}, thick, draw=Summary},
-  node distance=0.72cm
-]
-  \node[course step] (read) {确认目录\\和权限};
-  \node[course step,right=of read] (ask) {给目标\\和完成条件};
-  \node[course step,right=of ask] (run) {读、改\\和运行测试};
-  \node[course step,right=of run] (review) {核对差异\\决定是否提交};
-  \draw[flow] (read) -- (ask);
-  \draw[flow] (ask) -- (run);
-  \draw[flow] (run) -- (review);
-\end{tikzpicture}
-\end{center}
+终端是一个可以用文字给电脑下指令的窗口。Windows 在开始菜单搜索 \textbf{PowerShell} 并打开。macOS 或 Linux 打开名为\textbf{终端}的应用。下文说“在终端输入”时，把命令粘贴到这个窗口，每行按一次回车。
 
-\subsection{选择安装方式}
+\subsection{安装并查看版本}
 
-已经有 npm 的读者可以用下面的命令。macOS 也可以用 Homebrew 安装，选一种方式维护即可。
+按你的系统复制一行安装命令。整条命令粘贴后按一次回车。
+
+\textbf{macOS / Linux} 在终端输入
 
 \begin{lstlisting}[style=cli]
-npm install -g @openai/codex@latest
-codex --version
-codex --help
+curl -fsSL https://chatgpt.com/codex/install.sh | sh
 \end{lstlisting}
 
+\textbf{Windows} 在 PowerShell 输入
+
+\begin{lstlisting}[style=cli,basicstyle=\ttfamily\footnotesize]
+powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"
+\end{lstlisting}
+
+装完后，在终端输入下面这行。已经装好 Codex 的读者可以从这里开始。
+\href{https://github.com/openai/codex/blob/rust-v0.172.0/README.md#quickstart}{官方安装说明}
+
 \begin{lstlisting}[style=cli]
-brew install --cask codex
 codex --version
 \end{lstlisting}
 
-\begin{itemize}
-  \item Linux 和 macOS 还可使用官方安装脚本，适合没有 npm 的环境。安装脚本及支持平台见同版安装说明。
-  \item Windows 可以使用原生 Codex CLI，也可以在 WSL 中安装。若要原样跟做本教程的 Bash 片段，建议在 WSL 内装好 Codex、Git 和 Python 3，并把练习仓库放在 WSL 文件系统内。
-  \item 原生 PowerShell 的练习准备步骤见第~\ref{sec:tutorial-exercise} 节。以本机登录提示、版本和权限菜单为准。
-\end{itemize}
+看到类似 \texttt{codex-cli 0.172.0} 的字样，说明终端找到了 Codex。版本数字随安装时间变化。如果提示找不到 \texttt{codex}，关掉终端，打开一个新窗口再试这条命令。
 
-\noindent\href{https://github.com/openai/codex/blob/rust-v0.172.0/README.md#quickstart}{同版安装说明}。
-\href{https://learn.chatgpt.com/docs/codex/cli}{当前平台说明}。
+\subsection{在浏览器完成登录}
 
-\subsection{登录时选 ChatGPT 账户或 API 密钥}
-
-用 ChatGPT 账户时，运行 \texttt{codex login}，按提示打开浏览器并选择可用账号。完成后用状态命令核对认证方式。
+在终端输入 \texttt{codex login}，按提示在浏览器登录 ChatGPT 账户并确认。登录完成后回到终端，输入下面这行。看到 \texttt{Logged in using ChatGPT} 就可以继续。已有登录的读者也可以用它确认。
+\href{https://learn.chatgpt.com/docs/auth}{官方登录说明}
 
 \begin{lstlisting}[style=cli]
-codex login
 codex login status
 \end{lstlisting}
 
-如果在 SSH 等无浏览器环境，先确认账号或组织设置允许设备码，再运行 \texttt{codex login --device-auth}，在另一台可用浏览器的设备上完成验证。
+\clearpage
+\section{在 Codex 里问第一句话}
+\label{sec:tutorial-first-chat}
 
-选择 OpenAI API 密钥时，由 shell 或密钥管理工具把值提供给 \texttt{OPENAI\_API\_KEY}。在 Bash 里可以用标准输入交给登录命令，API 调用用相应平台项目的额度。切换账号前可用 \texttt{codex logout} 清除已保存的认证。
-\href{https://learn.chatgpt.com/docs/auth}{官方认证说明}
+\subsection{进入自己的练习文件夹}
+
+先在终端逐行输入这三行。第一行回到你自己的用户文件夹，第二行建立一个新文件夹，第三行进入它。
 
 \begin{lstlisting}[style=cli]
-printenv OPENAI_API_KEY | codex login --with-api-key
+cd ~
+mkdir codex-first
+cd codex-first
 \end{lstlisting}
 
-\subsection{选对升级路径和工作目录}
+如果同名文件夹已存在，后两行都改用一个新名字，例如 \texttt{codex-first-2}。
 
-用 \texttt{codex update} 升级。CLI 无法识别安装方式时，沿用原方式，例如 npm 的 \texttt{npm install -g @openai/codex@latest} 或 Homebrew 的 \texttt{brew upgrade --cask codex}。升级后重新运行 \texttt{codex --version}。有多份安装时，Bash 用 \texttt{type -a codex}，PowerShell 用 \texttt{Get-Command codex -All} 查看命令会从哪儿启动。
+\subsection{用只读方式打开 Codex}
 
-系统 shell 的 \texttt{pwd} 显示所在目录。也可以在启动时用 \texttt{codex -C} 直接给工作目录。进入会话后，用 \texttt{/pwd} 核对路径，用 \texttt{/status} 核对状态。在编辑器集成终端中，每个终端有自己的当前目录。
-
-\begin{sumbox}
-先在 shell 看版本，再在会话里看目录和状态。标志、菜单和诊断输出可以分别用本机 \texttt{--help}、输入 \texttt{/} 和 \texttt{codex doctor --summary} 核对。
-\end{sumbox}
-
-\section{读文件和执行命令需要哪些权限}
-\label{sec:tutorial-permissions}
-
-\begin{learnbox}
-在同一个项目分别开只读会话和可写会话，并能判断一次审批要放开什么能力。
-\end{learnbox}
-
-沙箱规定模型发起的命令可以读写哪些位置、能否访问网络。审批策略规定命令需要超出当前权限时，Codex 能否发起审批。读代码和小修复适合选不同的启动方式。
-
-\noindent\begin{tabularx}{\textwidth}{@{}p{0.31\textwidth}X@{}}
-\toprule
-启动时给 \texttt{-s} 的值 & 工作方式 \\
-\midrule
-\texttt{read-only} & 读取文件和做不产生写入的检查。第一次认识项目时可从这里开始。 \\
-\texttt{workspace-write} & 允许写入工作区和指定位置。受保护的目录、工作区外的改动和 shell 网络有各自的限制。 \\
-\texttt{danger-full-access} & 去掉文件系统沙箱边界。适用于已经有外部隔离和权限管理的执行环境。 \\
-\bottomrule
-\end{tabularx}
-
-\medskip
-本版 CLI 的 \texttt{-a} 支持 \texttt{on-request} 和 \texttt{never}。前者允许 Codex 在需要时发起审批，后者关闭审批请求并让失败回到当前任务。默认值可能还受账号、项目配置或组织要求影响。
+在终端输入下面这行。只读会话允许 Codex 查看文件，先用它练习提问。
 
 \begin{lstlisting}[style=cli]
-# Read code in a new project
 codex -s read-only -a never
+\end{lstlisting}
 
-# Edit and test in the exercise repository
+第一次打开时，如果出现目录信任提示，确认显示的是刚建的练习文件夹，再选择信任。看到 Codex 的输入框后，输入 \texttt{/pwd} 并按回车。它会显示正在使用的文件夹路径，也就是文件夹在电脑里的位置。末尾应该是刚取的名字。
+
+\subsection{发一句话，再回到终端}
+
+把下面这句话发到 Codex 的输入框，按回车。
+
+\begin{promptbox}
+请看看当前练习文件夹里有什么，用一句话告诉我。只查看，先别创建文件。
+\end{promptbox}
+
+刚建的文件夹通常是空的。等 Codex 回复后，在同一输入框输入 \texttt{/exit} 并按回车，就回到了终端。下一节在同一个窗口继续。
+\href{https://learn.chatgpt.com/docs/developer-commands?surface=cli}{Codex 界面命令参考}
+
+\clearpage
+\section{让 Codex 创建一个文件}
+\label{sec:tutorial-first-file}
+
+\subsection{在同一文件夹打开可写会话}
+
+在刚才的终端窗口输入下面这行。这个模式允许 Codex 写入练习文件夹。它需要额外权限时，可以提出审批请求，你可以先看请求内容再决定。
+
+\begin{lstlisting}[style=cli]
 codex -s workspace-write -a on-request
 \end{lstlisting}
 
-\texttt{codex --approve-for-me} 是另一个启动入口。它使用工作区写入沙箱，把需要审批的请求交给自动审批。单独使用这个参数，沙箱和审批已在入口中设置。会话里可以通过 \texttt{/permissions} 查看和调整当前允许的方式。组织的强制要求继续生效。
-\href{https://learn.chatgpt.com/docs/developer-commands?surface=cli}{启动参数}。
-\href{https://learn.chatgpt.com/docs/agent-approvals-security}{审批和沙箱说明}。
+如果新开过终端，先用 \texttt{cd \string~/codex-first} 回到练习文件夹。若你用了别的名字，修改命令最后的文件夹名。打开 Codex 后再用 \texttt{/pwd} 确认。
 
-\subsection{批准之前读清命令、路径和影响}
+\subsection{交代文件名、内容和位置}
 
-以练习为例，测试应只读两个 Python 文件，改动只会写练习目录。初始化 Git 和提交由你在 shell 完成。审批出现时核对实际命令、工作目录、写入位置和要访问的数据。触及真实凭据、共享分支、线上环境或大量文件时，先把范围确认到具体操作。
+\begin{promptbox}
+请在当前练习文件夹创建 hello.txt，写一行 Hello, Codex!，然后告诉我文件保存在哪里。这次只创建这一个文件。
+\end{promptbox}
 
-\texttt{workspace-write} 下，Git 元数据和 \texttt{.agents}、\texttt{.codex} 等目录有额外保护。需要写第二个工作目录时，先确认它确实属于任务，再用 \texttt{--add-dir} 明确加入。Windows 原生和 WSL 使用各自平台的沙箱实现。
-\href{https://learn.chatgpt.com/docs/agent-approvals-security}{权限边界说明}
+\subsection{自己打开文件检查}
 
-\subsection{分别看待网页搜索和 shell 网络}
+等 Codex 回复后，在 Codex 里输入 \texttt{/exit}，再在终端运行与你系统对应的命令。也可以用文件管理器找到 \texttt{hello.txt}，双击打开。
 
-查当前版本、错误码或官方文档时，可以用 \texttt{codex --search} 启用实时网页搜索。
-需要缓存搜索时，可配置 \texttt{web\_search = "cached"}。
+\textbf{macOS / Linux} 在终端输入
 
-shell 命令的联网权限由沙箱和网络配置决定。工作区写入模式的网络设置见第~\ref{sec:tutorial-reuse} 节。
+\begin{lstlisting}[style=cli]
+cat hello.txt
+\end{lstlisting}
 
-\begin{versionbox}
-从旧版教程迁移时，用上面的明确组合替换旧的 \texttt{--full-auto} 示例。本版 \texttt{-a} 列出的策略只有 \texttt{on-request} 和 \texttt{never}，可用 \texttt{codex --help} 当场核对。
-\end{versionbox}
+\textbf{Windows} 在 PowerShell 输入
 
-\begin{sumbox}
-初次阅读用只读会话。确定要改动的文件和测试后，在练习目录用可写会话。看到审批时按它给出的命令和范围判断。
-\end{sumbox}
+\begin{lstlisting}[style=cli]
+Get-Content hello.txt
+\end{lstlisting}
 
-\section{在待办清单里做完一次小修改}
+\textbf{屏幕显示示例}
+
+\begin{lstlisting}[style=cli]
+Hello, Codex!
+\end{lstlisting}
+
+如果找不到文件，先在终端输入 \texttt{pwd} 看当前文件夹，再对照 Codex 回复里的保存位置。
+
+\clearpage
+\section{看懂读写权限}
+\label{sec:tutorial-permissions}
+
+前面的练习用了两条启动命令。两个开关可以分开看。\texttt{-s} 决定 Codex 发起的命令能在哪儿读写，这个范围常叫“沙箱”。\texttt{-a} 决定 Codex 能不能提出审批请求。比如它要向练习文件夹之外写文件，你需要先看它想写到哪儿。
+
+\noindent\begin{tabularx}{\textwidth}{@{}p{0.32\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+权限设置 & 会发生什么 \\
+\midrule
+\texttt{-s read-only} & 可以查看文件和进行只读检查。 \\
+\texttt{-s workspace-write} & 可以修改工作区内可写的文件。“工作区”可以先理解成这次打开的练习文件夹及指定的其他位置。 \\
+\texttt{-a never} & 这一轮不会弹出审批请求。超出权限的命令会被限制。 \\
+\texttt{-a on-request} & 需要额外权限时，Codex 可以提出请求。看清具体命令和影响后，再做决定。 \\
+\bottomrule
+\end{tabularx}
+
+打开 Codex 后，可输入 \texttt{/permissions} 查看或调整可用权限，输入 \texttt{/status} 看当前会话设置。团队的设置也可能限制可用选项。
+\href{https://learn.chatgpt.com/docs/agent-approvals-security}{官方权限说明}
+
+\subsection{看到审批时怎么判断}
+
+以第~\ref{sec:tutorial-first-file} 节为例，创建一个 \texttt{hello.txt} 只需要写入练习文件夹。如果请求里出现另一个项目的目录，先核对位置，可以拒绝请求并在输入框说明只写练习文件夹。路径较长时，可以用 \texttt{/pwd} 对照。
+
+\subsection{进阶权限选项}
+
+\begin{itemize}
+  \item \texttt{workspace-write} 保护 Git 的记录和 \texttt{.agents}、\texttt{.codex} 等目录。确实要让 Codex 写入另一个目录时，可以用 \texttt{--add-dir} 指定路径。Windows 原生和 WSL 各有自己的权限实现。
+  \item \texttt{codex --search} 允许 Codex 使用实时网页搜索。它启动的终端命令能否联网，要另看沙箱的网络权限。自定义方法见第~\ref{sec:tutorial-reuse} 节。
+  \item \texttt{codex --approve-for-me} 使用可写工作区，并把审批交给自动审查。已有外部隔离的执行环境才能考虑使用 \texttt{danger-full-access}，它会去掉文件系统沙箱边界。
+  \item 如果在旧教程里看到 \texttt{--full-auto}，本版可用 \texttt{-s workspace-write -a on-request} 明确选择读写和审批选项。可用 \texttt{codex --help} 查看本机支持的参数。
+\end{itemize}
+
+\noindent\href{https://learn.chatgpt.com/docs/developer-commands?surface=cli}{官方启动参数}
+
+\clearpage
+\section{选做：修复待办清单的小问题}
 \label{sec:tutorial-exercise}
 
-\begin{learnbox}
-从可用的 Git 基线开始，指定一条失败测试，修复后检查两条用例和 Git 差异。
-\end{learnbox}
+这个小程序接收一个标题，把它加到待办清单。现在全是空格的标题也能加进去。我们先用一条测试确认问题，再改程序。测试是能自动检查程序行为的小程序。
 
-空白标题应触发 \texttt{ValueError}，列表应保持原样。正常标题仍按原样加入。
-先定下这两条行为，后面的测试就有了清楚的通过条件。
+\subsection{准备 Git 和 Python 3}
 
-\subsection{从课程仓库复制练习文件}
-
-先打开\href{https://github.com/zuchengchen/codex_cli_guide}{课程仓库}。如果只拿到了 PDF，可以克隆一份源码。
+Git 帮你记住改代码前文件是什么样，Python 3 用来运行这次的程序和测试。先在终端检查它们是否已经装好。
 
 \begin{lstlisting}[style=cli]
-git clone https://github.com/zuchengchen/codex_cli_guide.git
-cd codex_cli_guide
+git --version
 \end{lstlisting}
 
-从课程仓库根目录在 Bash 中运行下面的命令。临时目录里创建独立 Git 仓库，提交身份只用于这一次练习。
+\textbf{macOS / Linux} 在终端输入 \texttt{python3 --version}。\quad
+\textbf{Windows} 在 PowerShell 输入 \texttt{py -3 --version}。
+
+能看到 Git 的版本号和 \texttt{Python 3.} 开头的版本号，就可以继续。找不到命令时，可以从官网安装。Windows 上如果 \texttt{python --version} 能显示 Python 3，也可以把本节命令里的 \texttt{py -3} 换成 \texttt{python}。
+\href{https://git-scm.com/install}{Git 安装说明}，\href{https://www.python.org/downloads/}{Python 下载}
+
+\subsection{复制两个练习文件}
+
+以下命令在 PowerShell 和 macOS、Linux 的终端都可以用。先把课程下载成用户文件夹里的 \texttt{codex-course}。这一步需要网络。若那里已有这份课程，可以直接做下一步。
 
 \begin{lstlisting}[style=cli]
-demo_dir=$(mktemp -d) &&
-  cp tutorials/examples/todo-demo/todo.py \
-    tutorials/examples/todo-demo/test_todo.py "$demo_dir/" &&
-  cd "$demo_dir" &&
-  git init -q &&
-  git add todo.py test_todo.py &&
-  git -c user.name="Codex Demo" -c user.email=demo@example.invalid \
-    commit -qm "Start the exercise" &&
-  export PYTHONDONTWRITEBYTECODE=1 &&
-  python3 -m unittest -v test_todo.TodoTests.test_add_task
+cd ~
+git clone https://github.com/zuchengchen/codex_cli_guide.git codex-course
 \end{lstlisting}
 
-输出应包含 \texttt{Ran 1 test} 和 \texttt{OK}。练习目录的 \texttt{git status --short} 此时没有需要提交的文件。
-\texttt{PYTHONDONTWRITEBYTECODE} 让练习运行时省去 Python 缓存文件。
-
-\begin{advancedbox}
-使用原生 PowerShell 时，从课程仓库根目录另建临时目录，复制文件后在新目录运行 Git 和 Python。
-以下片段使用 Windows 的 \texttt{py} 启动器。你的系统也可能以 \texttt{python} 启动 Python 3。
-\end{advancedbox}
+再建一个 \texttt{codex-todo} 文件夹，进入它，把两个练习文件复制过来。命令里的 \texttt{..} 指上一级，最后的点 \texttt{.} 指当前文件夹。如果同名文件夹已存在，换一个新名字，并在后面的步骤沿用它。
 
 \begin{lstlisting}[style=cli]
-$demoName = "codex-todo-" + [guid]::NewGuid().ToString("N")
-$demo = Join-Path ([System.IO.Path]::GetTempPath()) $demoName
-New-Item -ItemType Directory -Path $demo -ErrorAction Stop | Out-Null
-Copy-Item -Path @(
-  "tutorials/examples/todo-demo/todo.py",
-  "tutorials/examples/todo-demo/test_todo.py"
-) -Destination $demo -ErrorAction Stop
-Set-Location -LiteralPath $demo -ErrorAction Stop
+mkdir codex-todo
+cd codex-todo
+cp ../codex-course/tutorials/examples/todo-demo/todo.py .
+cp ../codex-course/tutorials/examples/todo-demo/test_todo.py .
+\end{lstlisting}
+
+终端输入 \texttt{ls}，应能看到 \texttt{todo.py} 和 \texttt{test\_todo.py}。前者是待办程序，后者是用来检查程序的测试。
+
+\clearpage
+\subsection{用 Git 记下改动前的样子}
+
+留在 \texttt{codex-todo} 里，逐行在终端输入。下面会建立练习自己的 Git 记录，并把两个文件存成第一条记录。Git 把这样一次保存叫“提交”。姓名和邮箱设置只用于当前练习。
+
+\begin{lstlisting}[style=cli]
 git init -q
+git config --local user.name "Codex Demo"
+git config --local user.email demo@example.invalid
 git add todo.py test_todo.py
-git -c user.name="Codex Demo" -c user.email=demo@example.invalid commit -qm "Start the exercise"
-$env:PYTHONDONTWRITEBYTECODE = "1"
-py -3 -m unittest -v test_todo.TodoTests.test_add_task
+git -c commit.gpgsign=false commit -m "Start the exercise"
+git status --short
 \end{lstlisting}
 
-\subsection{第一轮先找入口和现有行为}
+最后一行如果没有显示文件，说明这两个文件已经存好，目前没有改动。
 
-在练习目录用 \texttt{codex -s read-only -a never} 启动。用 \texttt{/pwd} 确认目录，再发下面的提示。
+\subsection{先确认没有改动时的结果}
+\label{sec:tutorial-baseline}
 
-\begin{lstlisting}[style=prompt]
-请只读查看 todo.py 和 test_todo.py。
-标题从命令行到列表经过哪个函数？现有测试验证了什么？
-请指出文件和函数，并给一条能复现空白标题行为的命令。
+在终端运行一条与你系统对应的命令。\texttt{-m unittest} 让 Python 运行自带的测试工具，\texttt{-v} 显示每条测试的名称，\texttt{-B} 让练习文件夹少产生缓存文件。
+
+\textbf{macOS / Linux} 在终端输入
+
+\begin{lstlisting}[style=cli]
+python3 -B -m unittest -v
 \end{lstlisting}
 
-可以在自己的 shell 执行 \texttt{python3 todo.py " "}，看添加空白标题时会打印一个空项目符号。正常输入的基线行为来自 \texttt{TodoTests.test\_add\_task}，它验证已有标题会加入空列表。
+\textbf{Windows} 在 PowerShell 输入
 
-\subsection{第二轮只加测试，看它为什么失败}
-
-退出只读会话，在同一个目录执行 \texttt{codex -s workspace-write -a on-request}。告诉 Codex 这一轮只改测试，先保持实现原样。
-
-\begin{lstlisting}[style=prompt]
-在 test_todo.py 的 TodoTests 中加入 test_reject_blank_title。
-输入空格和制表符时应抛 ValueError，列表保持为空。
-只改测试，单独运行新用例，摘录失败原因后停下。
+\begin{lstlisting}[style=cli]
+py -3 -B -m unittest -v
 \end{lstlisting}
 
-下面是这条测试的完整写法。也可以自己把它加到 \texttt{TodoTests} 内。
+输出应有 \texttt{Ran 1 test} 和 \texttt{OK}，表示原来那条“正常标题可以加入”的测试通过了。用同样的 Python 命令运行程序也可以看到问题。macOS 或 Linux 输入 \texttt{python3 todo.py " "}，Windows 输入 \texttt{py -3 todo.py " "}。引号里有一个空格，程序会打印一个短横线，后面没有可见的标题。
+
+接着可以像第~\ref{sec:tutorial-first-chat} 节那样打开只读会话，向 Codex 提问。等它回复后输入 \texttt{/exit}。
+
+\begin{promptbox}
+请只读查看 todo.py 和 test\_todo.py。标题在哪个函数里加入清单？现有的测试检查了什么？请用简单的话解释并指出文件名。
+\end{promptbox}
+
+\clearpage
+\subsection{先加一条会失败的测试}
+
+留在同一个文件夹，在终端输入 \texttt{codex -s workspace-write -a on-request}。全空白的标题应报错，列表应保持为空。Python 把这里要用的错误称为 \texttt{ValueError}。
+
+\begin{promptbox}
+只改 test\_todo.py，在 TodoTests 里加一条叫 test\_reject\_blank\_title 的测试。标题只有空格和制表符时，程序应该报 ValueError，列表应该还是空的。先单独跑新测试，告诉我它为什么失败，再停下来。
+\end{promptbox}
+
+你也可以打开 \texttt{test\_todo.py}，在 \texttt{TodoTests} 里原来的测试后面加入下面这段。第一行和原来的 \texttt{def} 对齐。\lstinline|\t| 代表一个制表符。
 
 \begin{lstlisting}[style=cli,language=Python]
     def test_reject_blank_title(self):
@@ -420,125 +389,125 @@ py -3 -m unittest -v test_todo.TodoTests.test_add_task
         self.assertEqual(tasks, [])
 \end{lstlisting}
 
+等 Codex 回复后，输入 \texttt{/exit} 回到终端。用第~\ref{sec:tutorial-baseline} 节的测试命令自己跑一次。输出里应有下面的字样。
+
 \begin{lstlisting}[style=cli]
-python3 -m unittest -v test_todo.TodoTests.test_reject_blank_title
+AssertionError: ValueError not raised
+FAILED (failures=1)
 \end{lstlisting}
 
-失败应指向 \texttt{ValueError not raised}。如果看到导入或缩进错误，先修测试准备，再判断程序行为。指定测试名可确认跑到的就是本轮加的用例。
+\texttt{ValueError not raised} 意思是程序把空白标题收下了，没报测试期待的错误。若提示文件找不到或缩进有误，先修好测试文件，再运行一次。
 
-\subsection{第三轮只在追加前做检查}
+\clearpage
+\subsection{修好以后跑两条测试}
 
-请 Codex 给 \texttt{add\_task} 加上下面的检查，放在追加标题之前。正常标题保留原值。
+如果刚才退出了，就在同一个文件夹重新打开可写的 Codex。发给它下面这句话。
+
+\begin{promptbox}
+现在只改 todo.py。请在标题加入清单前先检查它是不是全空白，是的话报 ValueError。正常标题照常加入。改完请跑两条测试，告诉我每条的结果。
+\end{promptbox}
+
+下面是可以对照的写法，放在 \texttt{tasks.append(title)} 之前。\texttt{strip()} 会去掉标题两端的空白。去掉以后什么也没有，就报错并停在这里。
 
 \begin{lstlisting}[style=cli,language=Python]
     if not title.strip():
         raise ValueError("Title cannot be blank")
 \end{lstlisting}
 
-先按名称运行两条用例，再读 Git 差异。正常结果是两条测试都报告 \texttt{ok}，最后显示 \texttt{Ran 2 tests} 和 \texttt{OK}。
+在 Codex 里输入 \texttt{/exit}，再在终端用第~\ref{sec:tutorial-baseline} 节的同一条命令自己跑一次。现在应看到两条测试的名字、\texttt{Ran 2 tests} 和 \texttt{OK}。
+
+\subsection{看清哪些文件改了}
+
+在终端输入下面两行。第一行列出改动的文件，第二行把改动前后的具体内容显示出来。
 
 \begin{lstlisting}[style=cli]
-python3 -m unittest -v test_todo.TodoTests.test_add_task \
-  test_todo.TodoTests.test_reject_blank_title
-git diff --check
-git diff -- todo.py test_todo.py
 git status --short
+git diff -- todo.py test_todo.py
 \end{lstlisting}
 
+差异里以 \texttt{+} 开头的是新增的内容，以 \texttt{-} 开头的是删掉的内容。看到 \texttt{(END)} 时，可按 \texttt{q} 退出查看。也可用 \texttt{git diff --check} 找行尾多余的空格等问题。
+
 \begin{sumbox}
-可以说清失败原因、两文件各改了哪几行、两条测试分别覆盖什么时，这一轮修改才算做完。练习 Git 基线保留着，下一节用它审查差异。
+看到两条测试都通过后，再确认改动只涉及 \texttt{test\_todo.py} 里的新测试和 \texttt{todo.py} 里的标题检查。后面的练习会用这两份改动做审查，先留在当前文件夹。
 \end{sumbox}
 
 \clearpage
-\section{复核后再继续、分叉或隔离会话}
+\section{复查结果和找回对话}
 \label{sec:tutorial-session}
 
-\begin{learnbox}
-检查当前修改，找到上次会话，在同一项目尝试下一条方案。
-\end{learnbox}
+\subsection{请 Codex 再看一遍刚才的改动}
 
-\subsection{让审查指向这次改动}
-
-在交互界面用 \texttt{/diff} 看 Git 差异，包含未跟踪文件。接着输入 \texttt{/review}，选择未提交改动。
-如果在系统 shell 里，等上一轮结束后也可直接发起审查。
+在 Codex 里输入 \texttt{/diff}，可以看到改了哪些行，也包括 Git 还没记录的新文件。接着输入 \texttt{/review}，选择检查还没存成 Git 提交的改动。
+如果已经回到终端，也可以用下面这条命令请它检查。
 
 \begin{lstlisting}[style=cli]
 codex review --uncommitted
 \end{lstlisting}
 
-审查已提交内容时，可分别用 \texttt{codex review --base main} 或 \texttt{codex review --commit SHA}。把 \texttt{main} 或 \texttt{SHA} 换成项目里的基线分支或提交号。指定审查对象和给自定义提示是两个入口，选择其中一种。
+审查已提交的内容时，用 \texttt{codex review --base main} 和主分支对比，或者用 \texttt{codex review --commit SHA} 检查一条提交。把 \texttt{main} 或 \texttt{SHA} 换成项目里实际的分支名或提交号。
 \href{https://github.com/openai/codex/blob/rust-v0.172.0/codex-rs/exec/src/cli.rs}{同版审查参数}
 
-读报告时逐条落到文件、位置和可复现的问题。例如本例关心空白标题是否在添加前被拒绝，以及正常标题是否原样入列。疑似问题可以用单元测试复现后再决定是否修改。
+读报告时，找它指出的文件、位置和具体问题。在待办清单里，可以用前面的测试检查空白标题是否被拒绝、正常标题能否加入。
 
-\subsection{会话历史跟着任务走}
+\subsection{接着聊，或者开一个新对话}
 
-\noindent\begin{tabularx}{\textwidth}{@{}p{0.30\textwidth}X@{}}
+\noindent\begin{tabularx}{\textwidth}{@{}p{0.30\textwidth}>{\raggedright\arraybackslash}X@{}}
 \toprule
 在界面输入 & 何时可用 \\
 \midrule
 \texttt{/status}、\texttt{/pwd} & 确认状态、当前目录或所用配置。 \\
-\texttt{/compact} & 对话变长时压缩上下文。压缩后可重申关键约束和当前任务的验证命令。 \\
-\texttt{/resume} & 选回历史会话，可按会话 ID 或名称查找。 \\
-\texttt{/fork} & 从当前对话另开一条，保留此前内容作为上下文。 \\
+\texttt{/compact} & 对话太长时，缩成一份摘要再继续。随后可以重发重要的要求和测试命令。 \\
+\texttt{/resume} & 找回旧对话，可按名称或编号查找。 \\
+\texttt{/fork} & 从当前对话另开一条，新对话会带上之前聊过的内容。 \\
 \texttt{/new}、\texttt{/clear} & 新开会话。使用 \texttt{/clear} 时还会清屏。 \\
 \texttt{/agents} & 打开会话管理界面，浏览和切换会话。 \\
 \bottomrule
 \end{tabularx}
 
 \medskip
-退出后，回到原项目目录再恢复。 \texttt{codex resume} 打开选择器，\texttt{--last} 直接选最近的适用会话。
-找另一个目录的会话时加 \texttt{--all}。终端用 \texttt{codex fork --last} 可从最近记录另开分支对话。
-需要浏览多个会话时启动 \texttt{codex agents}。
+退出后，在原练习文件夹的终端输入 \texttt{codex resume}，可以从列表中选旧对话。输入 \texttt{codex resume --last} 可以直接继续最近的适用对话。\texttt{--all} 可以列出其他文件夹的会话。终端也可用 \texttt{codex fork --last} 从最近的记录另开对话，用 \texttt{codex agents} 浏览多个会话。
 \href{https://learn.chatgpt.com/docs/developer-commands?surface=cli}{会话命令参考}
 
-同一个 Git 工作目录里，其他会话可以看到这里已保存的文件改动。换会话前用 \texttt{git status --short} 看文件状态。
-想同时试不同实现时，给每条路线独立工作树。
+\Needspace{11\baselineskip}
+\subsection{在独立文件夹里试另一个方案}
+
+同一个文件夹中的对话会读到同一份文件。想各自修改文件来试两个方案，可以建独立的 Git 工作树。把工作树想成同一项目的另一份文件夹。先回到终端，在项目文件夹里运行下面这行。
 
 \begin{lstlisting}[style=cli]
 codex --worktree
 \end{lstlisting}
 
-也可在本地 Git 项目的空闲会话用 \texttt{/worktree}，选择新会话或带当前对话到新工作树。进入后用 \texttt{/pwd} 看所在路径，验收时在选定的工作树复跑测试。
+也可在 Codex 空闲时输入 \texttt{/worktree}，选择新对话，或把当前对话带到新工作树。用 \texttt{/pwd} 确认自己在哪份文件夹里，再运行测试。
 \href{https://learn.chatgpt.com/docs/developer-commands?surface=cli#continue-in-a-worktree-with-worktree}{工作树说明}
 
-\subsection{恢复文件时按 Git 的状态做}
+\subsection{想撤回一处修改时先看 Git}
 
-先看 \texttt{git status --short}、\texttt{git diff} 和需要时的 \texttt{git diff --cached}。未提交的内容可先另存差异，或只撤销已经核实的那一段。保留同一文件里的其他改动。已发布的提交需要撤回时，通常用 \texttt{git revert} 产生一个反向提交，然后验证工作区和测试。
+先用 \texttt{git status --short} 看文件状态，用 \texttt{git diff} 看内容。已经用 \texttt{git add} 放进下一次提交的修改，用 \texttt{git diff --cached} 看。还没提交时，可以先把差异存一份，再撤回选中的几行。若要撤回已经发布的提交，通常用 \texttt{git revert} 生成一条撤销它的新提交，随后再跑测试。
 
-\begin{sumbox}
-做审查时先选准差异，尝试另一套实现时先看会话所在的工作树。
-\end{sumbox}
-
-\section{用计划、Goal 和子代理处理长任务}
+\section{任务长了怎么继续}
 \label{sec:tutorial-long-task}
 
-\begin{learnbox}
-为长任务选择合适的会话工具，并提前写清完成条件。
-\end{learnbox}
+\subsection{先把做法商量清楚}
 
-\subsection{先定方案时用计划模式}
-
-任务的范围或验证方法还没弄清时，可以在界面输入 \texttt{/plan}，再提交任务。也可在同一行附上说明。
+还没想清要改哪儿、怎么判断改对时，可以在 Codex 里输入 \texttt{/plan}，先请它列出步骤。可以把任务写在命令的同一行。
 
 \begin{lstlisting}[style=prompt]
-/plan 让待办清单拒绝空白标题。先确认现有行为，列出拟改文件、验证方法、需要我决定的事项。
+/plan 让待办清单拒绝空白标题。说说准备改哪两个文件、怎么测试、哪一步需要我决定。
 \end{lstlisting}
 
-核对方案是否包含可以复现的结果。比如本例要求已有用例先通过，新增测试先暴露问题，改动后两条用例都通过。
-确认后切回默认模式，再发执行任务。少量且明确的修改可以直接给出目标、范围和验证方法。
+看看它的步骤能否照着做。比如先跑原来的测试，再跑新加的测试看到失败，修复之后两条都通过。确认后切回默认模式，再请它动手。
 
-\subsection{验收明确、需要多轮推进时用 Goal}
+\subsection{把完成条件写进 Goal}
 
-Goal 是当前会话保存的持续目标。它适合做几轮检查后才能决定下一步的事。写目标时把交付物、验证方法和遇到障碍时的处理一起说清。下例可以在一份新复制的练习仓库试用。
+Goal 是保存在当前对话里的目标。如果需要做几轮才能完成，可以先写清最终结果和怎样检查。下例可以在一份刚复制的待办练习里试用。
 
 \begin{lstlisting}[style=prompt]
-/goal 让待办清单拒绝空白标题。只改 todo.py 和 test_todo.py，补 test_reject_blank_title。用 python3 -m unittest -v 跑过两条用例且复核差异后汇报。缺文件时先询问。
+/goal 让待办清单拒绝空白标题。只改 todo.py 和 test_todo.py，加 test_reject_blank_title。两条测试都通过后，告诉我改了哪些行。缺文件时先问我。
 \end{lstlisting}
 
-\noindent\begin{tabularx}{\textwidth}{@{}p{0.30\textwidth}X@{}}
+\noindent\begin{tabularx}{\textwidth}{@{}p{0.30\textwidth}>{\raggedright\arraybackslash}X@{}}
 \toprule
-交互命令 & 作用 \\
+Goal 命令 & 作用 \\
 \midrule
 \texttt{/goal} & 查看当前目标和状态。 \\
 \texttt{/goal edit} & 修改已设的目标。 \\
@@ -549,23 +518,21 @@ Goal 是当前会话保存的持续目标。它适合做几轮检查后才能决
 \end{tabularx}
 
 \medskip
-这版默认提供 Goal，可以用 \texttt{codex features list} 查看本机功能状态。决定是否完成时回看实际测试、差异和交付物。
+这版默认提供 Goal，可以在终端用 \texttt{codex features list} 查看本机功能状态。
 \href{https://developers.openai.com/cookbook/examples/codex/using_goals_in_codex}{官方 Goal 示例}。
 \href{https://github.com/openai/codex/blob/rust-v0.172.0/codex-rs/tui/src/chatwidget/goal_menu.rs}{同版操作菜单}。
 
-\subsection{把能独立完成的核对交给子代理}
+\subsection{请几个子代理分头检查}
 
-子代理可以各自查看一个问题，并把发现交回主会话。明确每个代理看的文件、交回什么和哪些改动由主会话完成。
-当前会话的子代理用 \texttt{/subagents} 查看或切换，多个独立会话用 \texttt{/agents} 管理。
+子代理可以理解成 Codex 临时叫来的帮手。它们各看一个问题，把发现告诉当前对话。可以用 \texttt{/subagents} 查看这些帮手，用 \texttt{/agents} 管理多个独立对话。
 
 \begin{lstlisting}[style=prompt]
 请让两个子代理并行做只读核对。
-一个查看 todo.py 中输入到列表的路径，一个查看 test_todo.py 的覆盖。
-分别返回文件、函数和发现。主会话据此改动，最后复跑两条测试。
+一个找 todo.py 在哪儿添加标题，另一个找 test_todo.py 测了哪些情况。
+请分别给出文件名和发现。你根据它们的发现修改，再跑两条测试。
 \end{lstlisting}
 
-可以在配置的 \texttt{[agents]} 段设置线程上限。它统计当前会话同时打开的子代理线程，主会话本身另计。
-任务要共用一个文件或等同一项结果时，可以顺序交接。
+要限制同时打开几个子代理，可以在配置的 \texttt{[agents]} 段写上限。比如下例允许当前对话同时用两个子代理。若两人都要改同一个文件，可以让它们按顺序做。
 
 \begin{lstlisting}[style=cli]
 [agents]
@@ -588,40 +555,31 @@ developer_instructions = """
 把角色名写进委托提示即可，例如“请让 \texttt{todo-reviewer} 先核对空白输入用例”。
 \href{https://learn.chatgpt.com/docs/agent-configuration/subagents}{官方子代理文档}
 
-\begin{sumbox}
-在计划里确认怎么做，在 Goal 里定义怎样算做完。拆给子代理的检查各自有明确的文件和交付结果。
-\end{sumbox}
-
-\section{让同一个工作流下次还能用}
+\Needspace{16\baselineskip}
+\section{保存项目规则和常用设置}
 \label{sec:tutorial-reuse}
 
-\begin{learnbox}
-把项目规则、个人配置和重复操作分别写进合适的文件。
-\end{learnbox}
+\subsection{让 Codex 记得这个项目怎么做}
 
-\subsection{把仓库约定放进 AGENTS.md}
-
-会反复提醒 Codex 的项目约定，例如“修改输入处理后跑两条测试”，适合写进仓库的 \texttt{AGENTS.md}。
-可参考\href{https://github.com/zuchengchen/codex_cli_guide/blob/main/tutorials/examples/AGENTS.md.example}{仓库规则样板}。
-下面是练习目录可以用的最小内容。
+如果每次都要提醒 Codex “改完标题处理后跑两条测试”，可以把这句话写进项目里的 \texttt{AGENTS.md}。Codex 从这个项目开新对话时会读取适用的规则。下面是待办练习可以用的内容。
+\href{https://github.com/zuchengchen/codex_cli_guide/blob/main/tutorials/examples/AGENTS.md.example}{仓库规则样板}
 
 \begin{lstlisting}[style=prompt]
 # 待办清单练习
 
 - 入口和添加逻辑在 todo.py，测试在 test_todo.py。
 - 改输入行为前先确认正常输入的用例能够通过。
-- 修改后运行 python3 -m unittest -v，并报告实际用例和结果。
+- 修改后运行 python3 -B -m unittest -v，并报告实际测试和结果。
 \end{lstlisting}
 
-Codex 先读用户目录的约定，再从项目根到当前工作目录逐级查找。同一级优先使用 \texttt{AGENTS.override.md}，
-没有再选 \texttt{AGENTS.md}。越靠近当前目录的指令越具体。检查某个子项目时，用该子目录启动或用 \texttt{-C} 指定目录，
-再用 \texttt{/pwd} 核对加载范围。
+Codex 先读用户级规则，再从项目根目录逐层查到当前文件夹。
+
+同一层优先用 \texttt{AGENTS.override.md}，其次用 \texttt{AGENTS.md}。要用子文件夹里的规则，先进入那个文件夹，再启动 Codex。可以用 \texttt{/pwd} 核对位置。
 \href{https://learn.chatgpt.com/docs/agent-configuration/agents-md}{文件发现和优先级}
 
-\subsection{用户配置、项目配置和启动参数}
+\subsection{把常用选项存成配置}
 
-用户设置默认放在 \texttt{\string~/.codex/config.toml}。若设置 \texttt{CODEX\_HOME}，用户配置和命名配置方案从那里读取。
-下面是用于常规小改动的用户配置例子。先把需要的字段合并到已有文件中。
+用户设置默认放在 \texttt{\string~/.codex/config.toml}，可以保存常用的读写模式和审批方式。设置了 \texttt{CODEX\_HOME} 时，Codex 从那个目录找配置。下面是平时做小改动的设置例子，可以把需要的行加到已有配置里。
 
 \begin{lstlisting}[style=cli]
 approval_policy = "on-request"
@@ -632,7 +590,7 @@ web_search = "cached"
 network_access = false
 \end{lstlisting}
 
-临时想切回只读练习，可在同目录另建 \texttt{course.config.toml}。文件顶层直接写本方案要覆盖的字段。
+有时还想切回只读，可以在同一目录另存一份叫 \texttt{course.config.toml} 的配置。下面是文件内容，接着在终端输入 \texttt{codex -p course} 选它。
 
 \begin{lstlisting}[style=cli]
 # course.config.toml
@@ -645,7 +603,7 @@ codex -p course
 \end{lstlisting}
 
 \begin{itemize}
-  \item 有冲突的字段通常先看命令行，再看可信项目层、已选命名方案、用户配置和系统默认。项目里离当前目录更近的配置优先。
+  \item 同一个选项写在几处时，通常先看启动命令，其次是可信项目配置、用 \texttt{-p} 选的配置、用户设置、默认值。项目里离当前目录更近的配置优先。
   \item 可信项目的 \texttt{.codex/config.toml} 才会参与配置。团队策略仍可限制可用权限和审批方式。
   \item 迁移旧的 \texttt{[profiles.course]} 时，将原表字段搬到 \texttt{course.config.toml} 顶层，移除旧表和旧的 \texttt{profile = "course"} 选择器，再用 \texttt{-p course} 选择。
   \item 临时覆盖一个字段，可用 \texttt{codex -c 'web\_search="cached"'}。模型选择可在 \texttt{/model} 里看当前账户提供的选项。
@@ -658,7 +616,7 @@ codex -p course
 
 \subsection{把重复步骤做成技能}
 
-技能把操作步骤和说明放在一个目录。将下例保存为 \path{.agents/skills/review-todo/SKILL.md}。
+技能是可以反复叫 Codex 照着做的一份说明。要保存待办练习的检查步骤，可以将下例存为 \path{.agents/skills/review-todo/SKILL.md}。
 个人技能可放在 \path{~/.agents/skills/}，供不同项目使用。
 
 \begin{lstlisting}[style=prompt]
@@ -676,9 +634,10 @@ description: 审查待办清单练习的输入处理和测试。
 文件顶部的 \texttt{name} 和 \texttt{description} 帮助发现技能，具体做法写在正文。
 \href{https://learn.chatgpt.com/docs/build-skills}{官方技能文档}
 
+\Needspace{17\baselineskip}
 \subsection{连接资料源或安装现成扩展}
 
-MCP 连接外部工具和资料。想让 Codex 查 OpenAI 的官方用法，可以加官方开发者文档 MCP。先确认编辑的是自己的配置，再在 shell 运行下列命令。
+MCP 是 Codex 连接外部工具和资料的一种方式。比如想让 Codex 查 OpenAI 的官方文档，可以在终端运行下面两行。第一行添加连接，第二行查看结果。
 
 \begin{lstlisting}[style=cli]
 codex mcp add openaiDeveloperDocs --url https://developers.openai.com/mcp
@@ -688,48 +647,38 @@ codex mcp list
 进入 Codex 后用 \texttt{/mcp} 检查有哪些工具，请它查询一条具体的文档并给链接。停用这个例子可用 \texttt{codex mcp remove openaiDeveloperDocs}。
 \href{https://developers.openai.com/learn/docs-mcp}{官方文档 MCP}
 
-插件可以打包技能、连接和其他扩展。可从 \texttt{/plugins} 或终端的 \texttt{codex plugin list --available} 浏览可用条目。
+插件可以打包技能和连接。在 Codex 里用 \texttt{/plugins}，或在终端用 \texttt{codex plugin list --available} 查看。
 安装时可在终端用 \texttt{codex plugin add PLUGIN@MARKETPLACE}，用列表里的插件名和目录名替换。
 工具能访问哪些资料取决于连接授权和账号策略。
 \href{https://learn.chatgpt.com/docs/developer-commands?surface=cli}{插件命令参考}
 
-\begin{sumbox}
-团队规则放 \texttt{AGENTS.md}，运行设置放配置文件，重复操作放技能。
-\end{sumbox}
-
-\section{把一次检查写成脚本并接到 CI}
+\Needspace{15\baselineskip}
+\section{用命令和 GitHub 自动检查}
 \label{sec:tutorial-automation}
 
-\begin{learnbox}
-用非交互入口运行一次明确任务，分别核验测试、进程状态、事件流和最终回复。
-\end{learnbox}
-
-交互界面适合边看结果边追问。任务稳定后，用 \texttt{codex exec} 从 shell 或脚本调用。准备好登录方式再执行。
-用只读沙箱审查练习目录，测试先在 shell 里独立运行。
+脚本是一份可以重复运行的命令清单。用 \texttt{codex exec}，就能在终端或脚本里交代一次任务，等它输出结果。下面的 Bash 命令先跑待办练习的两条测试，两条都通过（\texttt{\&\&}）时才让 Codex 只读检查改动。请在练习文件夹运行，并先确认 Codex 已登录。
 
 \begin{lstlisting}[style=cli]
-python3 -m unittest -v test_todo.TodoTests.test_add_task \
+python3 -B -m unittest -v test_todo.TodoTests.test_add_task \
   test_todo.TodoTests.test_reject_blank_title &&
   codex exec -s read-only \
     '只读检查当前待办练习差异，指出测试覆盖和剩余问题。'
 \end{lstlisting}
 
-\subsection{让脚本读到明确的输出}
+\Needspace{27\baselineskip}
+\subsection{把报告存下来，方便脚本读取}
 
-普通模式把进度写到标准错误（stderr），把最终回复写到标准输出（stdout）。
-\texttt{--json} 把标准输出改成 JSONL，也就是每一行一个 JSON 事件。
-\texttt{-o} 把最终回复另存为文件。需要固定字段时，可给普通的 \texttt{codex exec} 传
-\texttt{--output-schema}。 \texttt{codex exec review} 是专用评审入口，本版的结构化最终回复示例走普通 \texttt{exec}。
+普通模式把进度和最终回复分别送到标准错误（stderr）和标准输出（stdout）。加 \texttt{--json} 后，标准输出会变成 JSONL，也就是每一行记录一个事件，如任务开始、任务完成。
+\texttt{-o} 把最终回复另存为文件。\texttt{--output-schema} 可以约定最终回复要有哪些字段，比如摘要和文件名。
 
-把下面两段按先后放进同一个 Bash 脚本，在练习目录执行。需要 \texttt{jq} 来读 JSON。
-第一段先跑两条测试，再在本轮目录写出 JSON 结构约定。
+把下面两段按顺序保存到同一个 Bash 脚本里，在练习文件夹运行。用到读取 JSON 的工具 \texttt{jq}。第一段先跑测试，再写一份给 Codex 看的格式约定。
 
 \begin{lstlisting}[style=cli]
 set -euo pipefail
 report_dir=$(mktemp -d)
 printf 'Reports: %s\n' "$report_dir"
 
-python3 -m unittest -v test_todo.TodoTests.test_add_task \
+python3 -B -m unittest -v test_todo.TodoTests.test_add_task \
   test_todo.TodoTests.test_reject_blank_title
 
 cat > "$report_dir/review.schema.json" <<'JSON'
@@ -745,7 +694,8 @@ cat > "$report_dir/review.schema.json" <<'JSON'
 JSON
 \end{lstlisting}
 
-第二段启动 Codex，再检查当前事件流和最终回复。
+\Needspace{16\baselineskip}
+第二段启动 Codex，然后检查这一次是否有开始和完成的记录，最终报告是否包含摘要和两个文件名。
 
 \begin{lstlisting}[style=cli]
 codex exec -s read-only --json \
@@ -766,101 +716,99 @@ jq -e 'type == "object" and
 \begin{itemize}
   \item \texttt{codex exec} 默认要求 Git 仓库，便于核对差异。
     \par 在仓库外运行时可加 \texttt{--skip-git-repo-check}。
-  \item \texttt{-C} 更改代理的工作目录。父 shell 的重定向仍以它原来的目录为基准，脚本可以使用绝对报告路径。
-  \item 代理可能在某条工具命令失败后继续处理。主回合退出成功表示这次调用完成，用例结果由单元测试自己证明。
-  \item \texttt{codex exec resume} 可续跑已有会话。0.172.0 在未覆盖时恢复保存的工作目录、工作区根和沙箱权限。恢复前确认会话对应的项目。
+  \item \texttt{-C} 只改变 Codex 到哪个文件夹工作。脚本里的 \texttt{>} 仍按终端所在位置存报告，也可以给报告写完整路径。
+  \item Codex 有时会在工具命令失败后继续做事。要确认测试通过，看脚本里那条测试命令的结果。
+  \item \texttt{codex exec resume} 可以继续旧对话。0.172.0 在未覆盖时恢复保存的工作目录、工作区根和读写权限。继续前先确认旧对话是在哪个项目做的。
 \end{itemize}
 
 \noindent\href{https://learn.chatgpt.com/docs/non-interactive-mode}{官方非交互模式说明}。
 \href{https://github.com/openai/codex/releases/tag/rust-v0.172.0}{同版恢复行为}。
 
-\subsection{在持续集成中核对指定提交}
+\Needspace{12\baselineskip}
+\subsection{让 GitHub 按步骤检查一次提交}
 
-自动化可复用已保存的登录，也可由密钥管理器只给目标进程提供 \texttt{CODEX\_API\_KEY}。GitHub Actions 的例子使用官方
-\texttt{openai/codex-action} 处理 API 密钥。把密钥存为仓库 Secret \texttt{OPENAI\_API\_KEY}。
+持续集成（CI）可以理解成提交代码后自动检查。这里用 GitHub Actions 手动触发一次，先跑测试，再请 Codex 看指定的一次提交。
+
+本机的自动化可以用已有登录，也可以把 \texttt{CODEX\_API\_KEY} 交给运行 Codex 的进程。本例用 GitHub 的 Secret（密钥设置）保存 \texttt{OPENAI\_API\_KEY}，交给官方的 \texttt{openai/codex-action} 使用。
 \href{https://learn.chatgpt.com/docs/non-interactive-mode#authenticate-in-automation}{自动化认证}。
 \href{https://learn.chatgpt.com/docs/github-action}{官方 GitHub Action}。
 
 \begin{enumerate}
-  \item 在自己的可信练习仓库先保存两个 Python 文件的初始提交。按第~\ref{sec:tutorial-exercise} 节完成修改和单元测试。
+  \item 按第~\ref{sec:tutorial-exercise} 节准备自己的练习仓库，保留最开始的 Git 提交，并完成修改和测试。
   \item 复制本课的
     \href{https://github.com/zuchengchen/codex_cli_guide/blob/main/tutorials/examples/github-actions-codex-check.yml}{GitHub Actions 示例}。
     \par 保存为 \path{.github/workflows/codex-check.yml}。
     将工作流和两个 Python 文件一起放进修复提交。
-  \item 推送自己的练习仓库后，在 Actions 中手动运行。工作流文件需要在默认分支可用。选择指向修复提交的分支，先确认上一条提交是练习基线。
-  \item 工作流拉取两层历史，验证 \texttt{HEAD\textasciicircum{}} 和 \texttt{HEAD} 的差异确实包含两个练习文件，继续运行两条测试，再让 Codex 只读审查这次差异。最后在运行摘要查看报告。
+  \item 把练习仓库推送到 GitHub，从 Actions 页面手动运行。工作流文件需要在默认分支可用。选择修复后的分支，确认它的上一条提交是最开始的版本。
+  \item 工作流会对比最新一条提交（\texttt{HEAD}）和上一条（\texttt{HEAD\textasciicircum{}}），确认两个练习文件都改了，继续跑两条测试，再让 Codex 只读检查。可以在运行摘要看报告。
 \end{enumerate}
 
-样板固定了本课核对的 CLI 版本。检查失败时先看是哪一步。找不到父提交时核对 Git 历史，测试失败时查看测试名和错误，认证或模型调用失败时查运行日志和 Secret 配置。出错后重跑前先核对选中的是同一份改动。
+示例使用本课核对的 CLI 版本。失败时先看出错的那一步。找不到上一条提交，就看 Git 提交记录。测试失败，就看测试名和报错。调用 Codex 失败，就查运行日志和 Secret 设置。
 
-\begin{sumbox}
-自动化先验证目标文件和测试，再运行 Codex。脚本取得的每份报告都应来自当前运行。
-\end{sumbox}
-
-\section{排错、练习和三分钟速查}
+\clearpage
+\section{遇到问题怎么查}
 \label{sec:tutorial-reference}
 
-\begin{learnbox}
-把一个报错定位到安装、目录、权限、代码或自动化，再回到能验证的命令。
-\end{learnbox}
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.12}
 
 \subsection{按看到的现象查}
 
-\begin{center}
-\begin{tikzpicture}[
-  course step/.style={draw=Summary, rounded corners=2pt, fill=SummaryLight, align=center,
-    text width=2.8cm, minimum height=1.1cm, font=\small},
-  flow/.style={-{Latex[length=2mm]}, thick, draw=Accent},
-  node distance=0.72cm
-]
-  \node[course step] (version) {确认命令和版本};
-  \node[course step,right=of version] (cwd) {看目录和权限};
-  \node[course step,right=of cwd] (test) {复跑出错的步骤};
-  \node[course step,right=of test] (diff) {查证据和差异};
-  \draw[flow] (version) -- (cwd);
-  \draw[flow] (cwd) -- (test);
-  \draw[flow] (test) -- (diff);
-\end{tikzpicture}
-\end{center}
-
-\noindent\begin{tabularx}{\textwidth}{@{}p{0.30\textwidth}X@{}}
+\noindent\begin{tabularx}{\textwidth}{@{}p{0.30\textwidth}>{\raggedright\arraybackslash}X@{}}
 \toprule
 现象 & 先查哪里 \\
 \midrule
-找不到 \texttt{codex} & 检查 \texttt{PATH} 和安装位置，在新终端运行 \texttt{codex --version}。 \\
-登录了仍无法使用 & 运行 \texttt{codex login status} 和 \texttt{codex doctor --summary}，确认账号方式、网络和提供方。 \\
-读到了别的项目 & 对照 shell 的 \texttt{pwd} 和界面里的 \texttt{/pwd}，确认当前工作树。 \\
-配置似乎没用 & 查启动参数、目录信任、方案文件名。用 \texttt{/status} 核对实际状态。 \\
-总在审批或写不了 & 看沙箱、审批策略和执行路径。明确此命令需要写哪一处，再决定如何授权。 \\
-测试跑不通 & 单独跑指定用例，核对是真正行为失败还是命令入口、导入或工作目录问题。 \\
-自动化报告为空 & 核对进程状态、新输出目录、stderr、JSONL 的完成事件和最终文件。 \\
+找不到 \texttt{codex} & 重开终端，再运行 \texttt{codex --version}。仍找不到时，回看安装时的提示。 \\
+登录了仍无法使用 & 试 \texttt{codex login status} 确认登录，再用 \texttt{codex doctor --summary} 查看诊断。 \\
+读到了别的文件夹 & 对照终端的 \texttt{pwd} 和 Codex 里的 \texttt{/pwd}。 \\
+设置似乎没用 & 用 \texttt{/status} 核对实际设置，再检查启动命令、目录信任和配置文件名。 \\
+总在审批或写不了 & 用 \texttt{/permissions} 看权限。对照请求里的写入位置和任务需要的文件夹。 \\
+测试跑不通 & 看报错是文件找不到、代码写错，还是程序没有按测试要求运行。先确认终端在练习文件夹。 \\
+自动化报告为空 & 看这一次的脚本日志、任务是否完成、报告存到哪里。 \\
 \bottomrule
 \end{tabularx}
+
+\subsection{常用命令速查}
+
+\noindent\begin{tabularx}{\textwidth}{@{}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+场景 & 在终端输入 & 在 Codex 里输入 \\
+\midrule
+安装和诊断 & \texttt{codex --version}、\allowbreak\texttt{codex doctor --summary} & \texttt{/status} \\
+确定工作范围 & \texttt{pwd}、\allowbreak\texttt{codex -C} & \texttt{/pwd}、\texttt{/permissions} \\
+复核当前改动 & \texttt{git diff}、\allowbreak\texttt{codex review --uncommitted} & \texttt{/diff}、\texttt{/review} \\
+继续旧任务 & \texttt{codex resume --last}、\allowbreak\texttt{codex agents} & \texttt{/resume}、\texttt{/agents} \\
+另试一条路 & \texttt{codex fork --last}、\allowbreak\texttt{codex --worktree} & \texttt{/fork}、\texttt{/worktree} \\
+先问清或持续执行 & \texttt{codex features list} & \texttt{/plan}、\texttt{/goal}、\texttt{/subagents} \\
+复用扩展 & \texttt{codex plugin list}、\allowbreak\texttt{codex mcp list} & \texttt{/skills}、\texttt{/plugins}、\texttt{/mcp} \\
+接入脚本 & \texttt{codex exec --help} & \texttt{/exit} 回到终端 \\
+\bottomrule
+\end{tabularx}\par
+\endgroup
+
+\clearpage
+\subsection{换一种安装或登录方法}
+
+已经在用 npm，可以在终端运行 \texttt{npm install -g @openai/codex@latest}。macOS 上用 Homebrew 的读者可以运行 \texttt{brew install --cask codex}。升级可用 \texttt{codex update}，也可沿用原来的安装工具。升级后用 \texttt{codex --version} 看版本。怀疑电脑有多份安装时，在 Bash 用 \texttt{type -a codex}，在 PowerShell 用 \texttt{Get-Command codex -All} 看从哪儿启动。
+\href{https://github.com/openai/codex/blob/rust-v0.172.0/README.md#quickstart}{其他安装方式}
+
+如果终端在一台不能打开浏览器的电脑上，账号或组织启用设备码后，可以运行 \texttt{codex login --device-auth}，按提示在另一台设备完成登录。切换账号前，可用 \texttt{codex logout} 清掉已保存的登录。
+\href{https://learn.chatgpt.com/docs/auth}{官方登录说明}
+
+用 OpenAI API 时，先用密钥管理工具把密钥提供给 \texttt{OPENAI\_API\_KEY}，再在 Bash 运行下面这行。调用使用对应平台项目的额度。
+
+\begin{lstlisting}[style=cli]
+printenv OPENAI_API_KEY | codex login --with-api-key
+\end{lstlisting}
 
 \subsection{三道复习题}
 
 \begin{enumerate}
-  \item 从一份新复制的练习中，用只读会话找出待办被加到列表中的位置。验收看文件名、函数名和可复现命令。
-  \item 只新增失败测试，再把输入检查交给 Codex。验收看失败原因、两条测试的名称和结果、仅涉及课程范围的差异。
-  \item 在一个新会话交代约束、验收方法和停下询问的条件，然后选 \texttt{/plan}、\texttt{/goal} 或普通任务。验收看它是否取得任务要求的结果，以及你能否逐条复核。
+  \item 新建一个练习文件夹，让 Codex 创建 \texttt{note.txt} 并写一句话。退出 Codex 后，自己把文件打开读一遍。
+  \item 从一份新的待办练习开始，让空白标题的测试先失败，再修好它。能说出失败原因，并找出两处具体改动。
+  \item 把上一题用一句任务交给 Codex，写清能改哪些文件、怎么判断做完。比较用普通对话和用 \texttt{/goal} 时的步骤。
 \end{enumerate}
-
-\subsection{常用命令速查}
-
-\noindent\begin{tabularx}{\textwidth}{@{}p{0.22\textwidth}p{0.36\textwidth}X@{}}
-\toprule
-场景 & 系统 shell & Codex 界面 \\
-\midrule
-安装和诊断 & \texttt{codex --version}、\texttt{codex doctor --summary} & \texttt{/status} \\
-确定工作范围 & \texttt{pwd}、\texttt{codex -C} & \texttt{/pwd}、\texttt{/permissions} \\
-复核当前改动 & \texttt{git diff}、\texttt{codex review --uncommitted} & \texttt{/diff}、\texttt{/review} \\
-继续旧任务 & \texttt{codex resume --last}、\texttt{codex agents} & \texttt{/resume}、\texttt{/agents} \\
-另试一条路 & \texttt{codex fork --last}、\texttt{codex --worktree} & \texttt{/fork}、\texttt{/worktree} \\
-先问清或持续执行 & \texttt{codex features list} & \texttt{/plan}、\texttt{/goal}、\texttt{/subagents} \\
-复用扩展 & \texttt{codex plugin list}、\texttt{codex mcp list} & \texttt{/skills}、\texttt{/plugins}、\texttt{/mcp} \\
-接入脚本 & \texttt{codex exec --help} & 回到系统 shell 执行脚本 \\
-\bottomrule
-\end{tabularx}
 
 \subsection{任务验收卡}
 
